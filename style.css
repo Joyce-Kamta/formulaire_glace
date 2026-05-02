@@ -1,0 +1,278 @@
+/* ===========================
+   Ma Glace — Feuille de style
+   Thème : Glacerie estivale
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap');
+
+/* ── Variables ── */
+:root {
+  --cream:      #fff8f0;
+  --vanilla:    #fde68a;
+  --strawberry: #fb7185;
+  --mint:       #6ee7b7;
+  --choco:      #92400e;
+  --pistachio:  #84cc16;
+  --coral:      #f97316;
+  --white:      #ffffff;
+  --text:       #3b2a1a;
+  --text-light: #7c5a3a;
+  --shadow:     0 4px 24px rgba(59,42,26,.12);
+  --radius:     18px;
+  --radius-sm:  10px;
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(circle at 15% 20%, #fde68a55 0%, transparent 40%),
+    radial-gradient(circle at 85% 75%, #fb718544 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, #6ee7b733 0%, transparent 60%);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 40px 20px 60px;
+}
+
+/* ── Page title ── */
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  text-align: center;
+  color: var(--choco);
+  text-shadow: 3px 3px 0 var(--vanilla);
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+  animation: dropIn .6s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+h1::before { content: "🍦 "; }
+h1::after  { content: " 🍦"; }
+
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Layout wrapper ── */
+.wrapper {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 28px;
+  max-width: 1000px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .wrapper { grid-template-columns: 1fr; }
+}
+
+/* ── Card base ── */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px 30px;
+  animation: fadeUp .5s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Section headings ── */
+h2 {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.25rem;
+  color: var(--choco);
+  margin: 28px 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 3px dashed var(--vanilla);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+h2:first-child { margin-top: 0; }
+
+/* Icônes de section */
+h2.parfum::before    { content: "🍓"; }
+h2.cornet::before    { content: "🧇"; }
+h2.supplement::before{ content: "✨"; }
+
+/* ── Checkboxes & Radios ── */
+.choice-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.choice-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 2px solid #f3e8d8;
+  background: #fffaf5;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: .95rem;
+  transition: border-color .2s, background .2s, transform .15s;
+  user-select: none;
+}
+
+.choice-label:hover {
+  border-color: var(--coral);
+  background: #fff4ee;
+  transform: translateX(4px);
+}
+
+/* Custom checkbox */
+.choice-label input[type="checkbox"],
+.choice-label input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 2.5px solid #d4a882;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: border-color .2s, background .2s;
+}
+
+.choice-label input[type="radio"] {
+  border-radius: 50%;
+}
+
+.choice-label input[type="checkbox"]:checked,
+.choice-label input[type="radio"]:checked {
+  background: var(--coral);
+  border-color: var(--coral);
+}
+
+.choice-label input[type="checkbox"]:checked::after,
+.choice-label input[type="radio"]:checked::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 3px;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 12 10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 5l3.5 3.5L11 1' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+.choice-label input[type="radio"]:checked::after {
+  border-radius: 50%;
+  background: #fff;
+  inset: 4px;
+}
+
+/* Prix badge */
+.price-badge {
+  margin-left: auto;
+  background: var(--vanilla);
+  color: var(--choco);
+  font-size: .78rem;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* ── Bouton ── */
+.btn-submit {
+  display: block;
+  width: 100%;
+  margin-top: 28px;
+  padding: 15px 24px;
+  background: linear-gradient(135deg, var(--coral), var(--strawberry));
+  color: #fff;
+  font-family: 'Pacifico', cursive;
+  font-size: 1.1rem;
+  letter-spacing: .5px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(249,115,22,.35);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.btn-submit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(249,115,22,.45);
+}
+
+.btn-submit:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(249,115,22,.3);
+}
+
+/* ── Récapitulatif ── */
+.recap-card {
+  background: linear-gradient(145deg, #fff8f0, #fff0e0);
+  border: 2.5px solid var(--vanilla);
+  position: sticky;
+  top: 24px;
+  animation-delay: .15s;
+}
+
+.recap-card h2 {
+  font-size: 1.15rem;
+  border-bottom-color: var(--strawberry);
+}
+
+.recap-card h2::before { content: "🛒 "; }
+
+.ingredients-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 60px;
+}
+
+.ingredients-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .92rem;
+  font-weight: 600;
+  color: var(--text-light);
+  padding: 6px 10px;
+  background: #fff;
+  border-radius: 8px;
+  border-left: 4px solid var(--coral);
+}
+
+.ingredients-list li::before { content: "🍨"; font-size: .85rem; }
+
+.ingredients-list:empty::after {
+  content: "Aucun ingrédient sélectionné";
+  color: #c4a882;
+  font-style: italic;
+  font-size: .88rem;
+}
+
+.total-price {
+  margin-top: 18px;
+  padding: 14px 16px;
+  background: var(--choco);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-family: 'Pacifico', cursive;
+  font-size: 1.35rem;
+  letter-spacing: .5px;
+  box-shadow: 0 4px 14px rgba(92,60,30,.3);
+}
+
+/* ── Responsive form card ── */
+.form-card { animation-delay: .05s; }
